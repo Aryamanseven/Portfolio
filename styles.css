@@ -1,0 +1,390 @@
+
+/********************* NOTES ************************
+The basic resets below allow you to create your own styling
+without having to fight some of the most annoying built in 
+agent user styles.
+****************************************************/
+
+/************* Basic Resets ***************/
+
+h1, h2, h3, h4, p, ul, ol, blockquote {
+	margin: 0;
+	padding: 0;
+}
+
+nav ul, nav ol {
+	list-style-type: none;
+}
+
+/******** Additional resets *********/
+a { text-decoration:none; }
+
+img {
+	display: block;
+	max-width:100%; 
+	height: auto;
+}
+
+* { box-sizing: border-box; }
+
+/************ End CSS Reset  *************/
+
+
+/********************* THEME ************************
+Cosmic glassmorphism theme.
+****************************************************/
+
+:root {
+	--bg: #0b0f1a;
+	--bg-deep: #070a12;
+	--surface: rgba(255, 255, 255, 0.06);
+	--surface-strong: rgba(255, 255, 255, 0.10);
+	--border: rgba(255, 255, 255, 0.16);
+	--text: #e8ecf3;
+	--muted: #b7c0d0;
+	--accent: #7c5cff;
+	--accent-2: #3bdcff;
+	--accent-3: #ff8bdc;
+	--shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+
+/************* Basic Page Rules ************/
+
+
+/********************* NOTES ************************
+I set the background of the page to dark and the main
+font to Georgia for most of the type. The header font
+is set to Arial. You could get two fonts that work well
+together and replace these choices. You may have to adjust
+sizing and spacing as well.
+****************************************************/
+
+
+body {
+	font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+	color: var(--text);
+	background: radial-gradient(1200px 600px at 10% -10%, #1a1f38 0%, transparent 60%),
+		radial-gradient(900px 500px at 90% 0%, #231a3c 0%, transparent 60%),
+		linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
+	min-height: 100vh;
+}
+
+/************* typography ************/
+
+h1, h2, h3, h4, nav { 
+	font-family: "Playfair Display", "Times New Roman", serif;
+	font-weight: 700; 
+}
+
+h1 {
+	font-size: clamp(2.6rem, 4vw, 4.2rem);
+	letter-spacing: 0.02em;
+	margin-bottom: 0.6em;
+}
+
+h2 {
+	font-size: clamp(1.8rem, 2.2vw, 2.6rem);
+	margin-bottom: 0.8em;
+}
+
+h3 { 
+	font-size: 1.35rem;
+	margin-bottom: 0.6em;
+}
+
+h4 { 
+	font-size: 1.05rem;
+	margin-bottom: 0.4em;
+	color: var(--muted);
+}
+	
+
+p {
+	line-height: 1.8em;
+	margin-bottom: 1em;
+	color: var(--muted);
+}
+
+a { color: var(--accent-2); }
+
+.social { font-size:175%; }
+
+.centered { text-align:center; }
+
+/****************** Grid ******************/
+
+.primary {
+	background: linear-gradient(135deg, rgba(124, 92, 255, 0.18), rgba(59, 220, 255, 0.1));
+	backdrop-filter: blur(10px);
+	border-bottom: 1px solid var(--border);
+}
+.secondary {
+	background: var(--surface);
+	backdrop-filter: blur(10px);
+}
+
+
+/****************** Header and Main Navigation ****************/
+
+header {
+	padding: 32px 20px 12px;
+}
+
+header .wrapper {
+	display: flex;
+	flex-direction: column-reverse;
+	flex-wrap: wrap;
+	gap: 24px;
+}
+
+.logo-container {
+	display: flex;
+	flex-direction: row-reverse;
+	justify-content: flex-end;
+	align-items: center;
+	gap: 18px;
+}
+
+#logo {
+	margin-right: 0;
+	border-radius: 16px;
+	box-shadow: var(--shadow);
+}
+
+
+#mainnav {
+	margin-bottom: 12px;
+}
+
+#mainnav ul {
+	display: flex;
+	justify-content: center;
+	gap: 16px;
+}
+
+#mainnav ul li a {
+	display: block;
+	color: var(--text);
+	padding: 8px 16px;
+	font-size: 1rem;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.08);
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+/********************* NOTES ************************
+Removes the border on the first link...
+****************************************************/
+
+#mainnav ul li:first-of-type a {
+	border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+
+/***************** Section Specific Rules *****************/
+
+#work {
+	background: transparent;
+	padding: 28px 20px 40px;
+}
+
+#work img, .additional-projects img {
+	width: 100%;
+	margin-bottom: 14px;
+	border-radius: 18px;
+	box-shadow: var(--shadow);
+}
+
+.featured, .projects, #page-template #work section {
+	margin-bottom: 48px;
+}
+
+#about-contact, .additional-projects {
+	padding: 28px 20px 40px;
+}
+
+#about-contact img {
+	margin-bottom: 14px;
+	border-radius: 18px;
+	box-shadow: var(--shadow);
+}
+
+/********************* NOTES ************************
+I added all this margin to the bottom of the footer so
+that when you click the link for "about" or "contact" in
+the main nav, there is room for them to go all the way to
+the top of the page.
+****************************************************/
+
+footer {
+	padding: 24px 20px 80px;
+	margin-bottom: 120px;
+}
+
+.wrapper {
+	position: relative;
+}
+
+.featured article,
+.projects article,
+#about-contact article,
+.profile-photo {
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: 20px;
+	box-shadow: var(--shadow);
+	padding: 20px;
+}
+
+.featured article:first-of-type,
+.projects article a img {
+	transform: translateZ(0);
+}
+
+.featured article:last-of-type,
+.projects article,
+#about-contact article {
+	backdrop-filter: blur(16px);
+}
+
+.projects article {
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.projects article:hover {
+	transform: translateY(-6px);
+	box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+}
+
+.featured article h3 {
+	color: var(--text);
+}
+
+.featured article p a {
+	color: var(--accent-2);
+	font-weight: 600;
+}
+
+.social a {
+	color: var(--text);
+	margin-right: 10px;
+	transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.social a:hover {
+	color: var(--accent-3);
+	transform: translateY(-3px);
+}
+
+#mainnav ul li a:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 8px 20px rgba(124, 92, 255, 0.35);
+	background: rgba(124, 92, 255, 0.18);
+}
+
+@media only screen and (min-width: 650px) {
+	#work {
+		padding: 32px 10px 48px;
+	}
+	
+	#work article, h2 {
+		padding: 0 10px;
+	}
+	
+	.projects, #page-template #work section  {
+		display: flex;
+		flex-wrap: wrap;
+	}
+	
+	.projects article, #page-template #work section article {
+		width: 50%;
+	}
+	
+	.additional-projects .wrapper{
+		display: flex;
+		flex-wrap: wrap;
+	}
+	
+	.additional-projects h2 {
+		flex-basis: 100%;
+	}
+	
+	.additional-projects article {
+		width: 50%;
+		padding: 0 10px;
+	}
+	
+	#about-contact {
+		padding: 0;
+	}
+	
+	#about-contact .wrapper {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-start;
+		padding: 20px 10px;
+		gap: 20px;
+	}
+	
+	#about-contact .profile-photo {
+		flex: 1;
+		padding: 0 10px;
+		width: 100%;
+	}
+	
+	#about-contact article {
+		padding: 20px;
+	}
+	
+	#about-contact article:first-of-type {
+		flex: 2;
+	}
+	
+	#about-contact article:last-of-type {
+		flex-basis: 100%;
+	}
+	
+}
+
+@media only screen and (min-width: 768px) {
+	
+	.featured {
+		display: flex;
+		gap: 20px;
+	}
+	
+	.featured article {
+		flex: 1;
+	}
+	
+	.additional-projects article {
+		width: 25%;
+	}
+	
+	#about-contact .wrapper {
+		flex-wrap: nowrap;
+	}
+	
+	#about-contact article:last-of-type {
+		flex: 2;
+		flex-basis: 0;
+	}
+}
+
+@media only screen and (min-width: 1040px) {
+	.wrapper {
+		width: min(1100px, 92%);
+		margin: auto;
+	}
+	
+	header .wrapper {
+		padding: 0 10px;
+	}
+	
+	/*Change the width here to 33% if you want three articles in a row*/
+	.projects article {
+		width: 25%;
+	}
+}
